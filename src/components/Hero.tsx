@@ -1,18 +1,8 @@
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, ShieldCheck, Headset, Zap, GraduationCap, HeartHandshake, Sparkles, type LucideIcon } from "lucide-react";
-import { cn } from "../lib/cn";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, ShieldCheck, Headset, Zap } from "lucide-react";
 import { buttonClasses } from "./ui/Button";
 import { elihEase } from "../lib/motion";
 import { brand } from "../config/brand";
-import { accentTheme } from "../config/accents";
-
-const HERO_GLYPH: Record<string, LucideIcon> = {
-  education: GraduationCap,
-  health: HeartHandshake,
-  shield: ShieldCheck,
-};
-const HeroGlyph = HERO_GLYPH[brand.hero.glyph] ?? ShieldCheck;
 
 const selos = [
   { icon: ShieldCheck, label: "Condições especiais" },
@@ -20,52 +10,8 @@ const selos = [
   { icon: Zap, label: "Cotação rápida" },
 ];
 
-const banners = brand.hero.banners;
-
 function scrollTo(hash: string, smooth: boolean) {
   document.querySelector(hash)?.scrollIntoView({ behavior: smooth ? "smooth" : "auto" });
-}
-
-/** Banner principal renderizado (sem imagem externa) — co-marca sindicato × Elih. */
-function HeroBannerArt({ index }: { index: number }) {
-  const b = banners[index];
-  const t = accentTheme(b.accent);
-  return (
-    <div
-      className="relative h-full w-full overflow-hidden text-white"
-      style={{ background: `linear-gradient(145deg, ${t.gradFrom} 0%, ${t.gradTo} 150%)` }}
-    >
-      <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full blur-3xl" style={{ background: t.glow }} />
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.06]"
-        style={{ backgroundImage: "radial-gradient(circle at 1px 1px, #ffffff 1px, transparent 0)", backgroundSize: "24px 24px" }}
-      />
-      <HeroGlyph className="pointer-events-none absolute -bottom-10 -right-8 h-56 w-56 text-white/[0.06]" strokeWidth={1} aria-hidden />
-
-      <div className="relative flex h-full flex-col p-7 sm:p-9">
-        <div className="flex items-center gap-1.5 text-white/90">
-          <span className="font-display text-sm font-extrabold tracking-tight leading-none">{brand.union.short}</span>
-          <span className="text-white/30 leading-none">×</span>
-          <img src="/logos/elih-seguros-wordmark-navy.png" alt="Elih Seguros" className="h-4 w-auto object-contain brightness-0 invert opacity-90" />
-        </div>
-
-        <div className="mt-auto">
-          <span
-            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider"
-            style={{ background: "rgba(255,255,255,0.12)" }}
-          >
-            <Sparkles className="h-3 w-3" style={{ color: t.solid }} />
-            {b.badge}
-          </span>
-          <h3 className="mt-3 font-display text-2xl sm:text-[1.9rem] font-extrabold leading-[1.08] tracking-tight text-balance">
-            {b.title}
-          </h3>
-          <p className="mt-2 max-w-md text-sm text-white/70">{b.subtitle}</p>
-        </div>
-      </div>
-      <div className="absolute inset-x-0 bottom-0 h-1" style={{ background: t.solid }} />
-    </div>
-  );
 }
 
 function HeroCarousel() {
